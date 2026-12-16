@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Dr. Sohan Lal Bhataniya!</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #d97706;
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: var(--card-bg);
+            max-width: 600px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            border-top: 8px solid var(--accent);
+        }
+
+        .icon-circle {
+            width: 85px;
+            height: 85px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            box-shadow: 0 8px 16px rgba(217, 119, 6, 0.15);
+            animation: bounce 2s infinite;
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .quote-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(30, 58, 138, 0.25);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            background: #172554;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.35);
+        }
+
+        .hidden-note {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: #ecfdf5;
+            color: #065f46;
+            border-radius: 12px;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 35px 20px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="card">
+        <div class="icon-circle">👟✨</div>
+        <div class="subtitle">With Heartfelt Gratitude</div>
+        <h1>Thank You, Dr. Sohan Lal Bhataniya!</h1>
+        
+        <p class="message">
+            I wanted to take a moment to express my sincere thanks for the wonderful <span class="highlight">shoes</span> you gifted me. It was such a thoughtful and generous gesture, and I truly appreciate your kindness!
+        </p>
+
+        <div class="quote-box">
+            "Good shoes take you to good places, and gifts given with warmth always leave the best footprints."
+        </div>
+
+        <button class="btn" onclick="celebrate()">Send My Warmest Regards 🙏</button>
+
+        <div id="specialNote" class="hidden-note">
+            🙏 Namaste Sir! Wishing you great health, happiness, and continued success. Thank you once again!
+        </div>
+
+        <div class="footer">
+            With warm regards and respect,<br>
+            <strong>Didi's Younger Sibling</strong>
+	    <strong>, Shreyas Adhikari</strong>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            const note = document.getElementById('specialNote');
+            note.style.display = 'block';
+            launchConfetti();
+        }
+
+        // Simple lightweight confetti animation
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti() {
+            particles = [];
+            const colors = ['#1e3a8a', '#d97706', '#10b981', '#ef4444', '#8b5cf6'];
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 10
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            particles.forEach(p => {
+                p.y += Math.cos(p.d) + 3;
+                p.x += Math.sin(p.d) * 1.5;
+                if (p.y < canvas.height) active = true;
+
+                ctx.beginPath();
+                ctx.fillStyle = p.color;
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            if (active) requestAnimationFrame(animateConfetti);
+        }
+    </script>
+</body>
+</html>
